@@ -1,0 +1,55 @@
+╭─ Summary ───────────╮
+│ Total Time: 0.0485s │
+╰─────────────────────╯
+╭─ Projection ──────────────────────────────────╮
+│ Projections:                                  │
+│ __internal_decompress_string(#0), #1, #2, #3  │
+│ 7 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Order By ────────────┴───────────────────────╮
+│ Order By: n_views DESC, country ASC           │
+│ 7 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Projection ──────────┴───────────────────────╮
+│ Projections:                                  │
+│ __internal_compress_string_uhugeint(#0), #1,  │
+│ #2, #3                                        │
+│ 7 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Projection ──────────┴───────────────────────╮
+│ Projections:                                  │
+│ __internal_decompress_string(#0), #1, #2, #3  │
+│ 7 rows                                    0µs │
+╰───────────────────────┬───────────────────────╯
+╭─ Hash Group By ───────┴───────────────────────╮
+│ Groups: #0                                    │
+│ Aggregates:                                   │
+│ count_star() FILTER (WHERE #0) Filter: #0,    │
+│ count_star() FILTER (WHERE #1) Filter: #1,    │
+│ count_star() FILTER (WHERE #2) Filter: #2     │
+│ 7 rows                                 30.0ms │
+╰───────────────────────┒┎──────────────────────╯
+╭─ Projection ──────────┚┖──────────────────────╮
+│ Projections: country, event = 'view',         │
+│              event = 'addtocart',             │
+│              event = 'transaction'            │
+│ 467,051 rows                              0µs │
+╰───────────────────────┒┎──────────────────────╯
+╭─ Projection ──────────┚┖──────────────────────╮
+│ Projections:                                  │
+│ #0, __internal_compress_string_uhugeint(#1)   │
+│ 467,051 rows                           10.0ms │
+╰───────────────────────┒┎──────────────────────╯
+╭─ Hash Join ───────────┚┖──────────────────────╮
+│ Join Type: LEFT                               │
+│ Conditions: visitorid = visitor_id            │
+│ 467,051 rows                           50.0ms │
+╰───────────────────────┰┰──────────────────────╯
+                        ┃┠─────────────────────────────────────────────────┒
+╭─ Table Scan ──────────┚┖──────────────────────╮  ╭─ Table Scan ──────────┸──────────────────────╮
+│ Table: retail_rocket_mar_apr_2015.main.events │  │ Table: retail_rocket_mar_apr_2015.main.users │
+│ Type: Sequential Scan                         │  │ Type: Sequential Scan                        │
+│ Projections: visitorid, event                 │  │ Projections: visitor_id, country             │
+│ Row Groups Scanned: 4 / 4                     │  │ Row Groups Scanned: 2 / 2                    │
+│ 467,051 rows                              0µs │  │ 245,316 rows                             0µs │
+╰───────────────────────────────────────────────╯  ╰──────────────────────────────────────────────╯

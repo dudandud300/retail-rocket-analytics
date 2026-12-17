@@ -1,0 +1,16 @@
+.ipynb_checkpoints/
+.Rhistory
+.RData
+.Renviron
+.env
+~$*
+catboost_info/
+*.duckdb
+*.duckdb.wal
+data/*.csv
+data/*.sav
+data/**/*.sav
+data/*.dta
+data/*.zip
+data/*.json
+data/*.7z
